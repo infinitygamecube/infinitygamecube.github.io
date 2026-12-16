@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinity Game Cube — game studio</title>
+<meta name="description" content="Infinity Game Cube is an independent game studio. Our first game, SLAM: Nightclub Tycoon, is coming to Android.">
+<link rel="canonical" href="https://infinitygamecube.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Infinity Game Cube">
+<meta property="og:description" content="An independent game studio. Our first game, SLAM: Nightclub Tycoon, is coming to Android.">
+<meta property="og:image" content="https://infinitygamecube.github.io/img/feature-en.jpg">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<style>
+  :root {
+    --bg: #120c22; --card: #1f1640; --line: #3a2b68;
+    --text: #f4f0fd; --muted: #bdb1da;
+    --yellow: #ffc83d; --pink: #ff4fa3; --violet: #9b6dff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--text); line-height: 1.6;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(155, 109, 255, .34), transparent 70%),
+      radial-gradient(700px 480px at -10% 55%, rgba(255, 79, 163, .16), transparent 70%),
+      var(--bg);
+    background-attachment: fixed;
+  }
+  /* One language at a time; English when scripts are off. */
+  html:not([data-lang]) [data-l="ru"], html[data-lang="en"] [data-l="ru"], html[data-lang="ru"] [data-l="en"] { display: none; }
+  a { color: var(--yellow); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 800; letter-spacing: .06em; font-size: 1.02rem; }
+  .brand svg { width: 46px; height: 23px; flex: none; }
+  .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+  .lang button { font: inherit; font-weight: 700; font-size: .86rem; color: var(--muted); background: none; border: 0; padding: 7px 14px; cursor: pointer; }
+  html:not([data-lang]) .lang button[data-set-lang="en"], html[data-lang="en"] .lang button[data-set-lang="en"], html[data-lang="ru"] .lang button[data-set-lang="ru"] { background: var(--violet); color: #fff; }
+
+  .hero { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; padding: 26px 0 54px; }
+  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.08; margin: 0 0 16px; font-weight: 800; letter-spacing: -.01em; }
+  .hero h1 span { color: var(--yellow); }
+  .hero p { font-size: 1.13rem; color: var(--muted); margin: 0; max-width: 34em; }
+  .banner { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 24px 70px rgba(120, 70, 255, .38); }
+
+  section { padding: 0 0 26px; }
+  .card { background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015)), var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 30px; }
+  .eyebrow { margin: 0 0 14px; font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pink); }
+  .game { display: grid; grid-template-columns: 132px 1fr; gap: 28px; align-items: start; }
+  .game img { width: 132px; height: 132px; border-radius: 28px; display: block; box-shadow: 0 12px 34px rgba(0, 0, 0, .45); }
+  .game h2 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.2; font-weight: 800; }
+  .lead { margin: 0 0 12px; font-size: 1.1rem; }
+  .game p { margin: 0 0 12px; color: var(--muted); }
+  .game ul { margin: 6px 0 20px; padding: 0; list-style: none; display: grid; gap: 9px; }
+  .game li { position: relative; padding-left: 24px; }
+  .game li::before { content: ""; position: absolute; left: 2px; top: .58em; width: 10px; height: 10px; border-radius: 3px; background: var(--yellow); transform: rotate(45deg); }
+  .game li b { color: var(--text); }
+  .game li { color: var(--muted); }
+  .pill { display: inline-block; padding: 9px 18px; border-radius: 999px; font-weight: 800; color: #24103f; background: linear-gradient(90deg, var(--yellow), #ffdf7e); }
+  .note { display: block; margin-top: 12px; font-size: .93rem; color: var(--muted); }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .card h3 { margin: 0 0 10px; font-size: 1.25rem; font-weight: 800; }
+  .card p { margin: 0 0 10px; color: var(--muted); }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .mail { font-size: 1.12rem; font-weight: 700; word-break: break-all; }
+  .docs { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .docs a { font-weight: 700; }
+  .small { font-size: .93rem; }
+
+  footer { padding: 18px 0 44px; color: var(--muted); font-size: .88rem; }
+  footer p { margin: 0 0 6px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 24px; padding: 6px 0 34px; }
+    .hero .pic { order: -1; }
+    .two { grid-template-columns: 1fr; }
+    .game { grid-template-columns: 1fr; gap: 18px; }
+    .game img { width: 104px; height: 104px; border-radius: 22px; }
+    .card { padding: 22px; }
+    .brand { font-size: .9rem; letter-spacing: .04em; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Infinity Game Cube">
+    <svg viewBox="0 0 64 32" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round">
+      <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff4fa3"/><stop offset=".5" stop-color="#9b6dff"/><stop offset="1" stop-color="#ffc83d"/></linearGradient></defs>
+      <path stroke="url(#g)" d="M32 16c-5-6-9-10-15-10C10 6 6 10 6 16s4 10 11 10c6 0 10-4 15-10s9-10 15-10c7 0 11 4 11 10s-4 10-11 10c-6 0-10-4-15-10z"/>
+    </svg>
+    <span>INFINITY GAME CUBE</span>
+  </a>
+  <div class="lang" role="group" aria-label="Language / Язык">
+    <button type="button" data-set-lang="en" lang="en">EN</button>
+    <button type="button" data-set-lang="ru" lang="ru">RU</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1 data-l="en" lang="en">We build games with a <span>beat</span>.</h1>
+      <h1 data-l="ru" lang="ru">Делаем игры, в которых есть <span>ритм</span>.</h1>
+      <p data-l="en" lang="en">Infinity Game Cube is an independent game studio. Our first game, SLAM: Nightclub Tycoon, is coming to Android.</p>
+      <p data-l="ru" lang="ru">Infinity Game Cube — независимая игровая студия. Наша первая игра, «SLAM: Ночной клуб-тайкун», скоро выйдет на Android.</p>
+    </div>
+    <div class="pic">
+      <img class="banner" data-l="en" src="img/feature-en.jpg" width="1024" height="500" alt="SLAM: Nightclub Tycoon. The game's icon, a cheerful girl in a pink hoodie, in front of a night club full of guests.">
+      <img class="banner" data-l="ru" src="img/feature-ru.jpg" width="1024" height="500" loading="lazy" alt="SLAM: Ночной клуб-тайкун. Значок игры, весёлая девушка в розовом худи, на фоне ночного клуба с гостями.">
+    </div>
+  </div>
+
+  <section id="game">
+    <div class="card">
+      <p class="eyebrow" data-l="en" lang="en">Our game</p>
+      <p class="eyebrow" data-l="ru" lang="ru">Наша игра</p>
+      <div class="game">
+        <img src="img/icon-264.png" width="132" height="132" alt="">
+        <div data-l="en" lang="en">
+          <h2>SLAM: Nightclub Tycoon</h2>
+          <p class="lead">Open a club in a basement and turn it into the hottest place in town.</p>
+          <p>The club runs by itself: guests line up, buy tickets, check their coats, head for the bar and dance. You decide where the money goes, and you see the result on the floor at once.</p>
+          <ul>
+            <li><b>A living club.</b> Every purchase shows up on the map: the ticket desk, the cloakroom, the bar, lights, speakers, sofas, a VIP lounge.</li>
+            <li><b>Sets, drops and encores.</b> Tap the Drop button when it is charged: the hall goes wild and coins rain down.</li>
+            <li><b>Artists and a team.</b> Sign performers, plan the evening's lineup, hire bartenders, security guards and managers.</li>
+          </ul>
+          <span class="pill">Coming soon to Google Play</span>
+          <span class="note">Free to play, with optional in-app purchases and rewarded ads.</span>
+        </div>
+        <div data-l="ru" lang="ru">
+          <h2>SLAM: Ночной клуб-тайкун</h2>
+          <p class="lead">Откройте клуб в подвале и сделайте его главным местом города.</p>
+          <p>Клуб живёт сам: гости выстраиваются в очередь, покупают билеты, сдают куртки в гардероб, идут в бар и танцуют. Вы решаете, во что вложить деньги, и сразу видите результат в зале.</p>
+          <ul>
+            <li><b>Живой клуб.</b> Каждая покупка появляется на карте: касса, гардероб, бар, свет, колонки, диваны, VIP-ложа.</li>
+            <li><b>Сеты, дропы и бисы.</b> Нажмите кнопку «Дроп!», когда она зарядится: зал взорвётся, и монеты посыплются в казну.</li>
+            <li><b>Артисты и команда.</b> Подписывайте выступающих, составляйте программу вечера, нанимайте барменов, охранников и менеджеров.</li>
+          </ul>
+          <span class="pill">Скоро в Google Play</span>
+          <span class="note">Игра бесплатная, с покупками по желанию и рекламой за награду.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="two">
+    <div class="card" id="contact">
+      <div data-l="en" lang="en">
+        <p class="eyebrow">Contact</p>
+        <h3>Write to us</h3>
+        <p>Support, questions about the game, press and partnerships:</p>
+        <p class="mail"><a href="mailto:infinitygamecube@gmail.com">infinitygamecube@gmail.com</a></p>
+      </div>
+      <div data-l="ru" lang="ru">
+        <p class="eyebrow">Связь</p>
+        <h3>Напишите нам</h3>
+        <p>Поддержка, вопросы об игре, пресса и сотрудничество:</p>
+        <p class="mail"><a href="mailto:infinitygamecube@gmail.com">infinitygamecube@gmail.com</a></p>
+      </div>
+    </div>
+    <div class="card" id="legal">
+      <div data-l="en" lang="en">
+        <p class="eyebrow">Documents</p>
+        <h3>The game's rules and your data</h3>
+        <ul class="docs">
+          <li><a href="privacy-policy.html#en">Privacy Policy</a></li>
+          <li><a href="terms-of-service.html#en">Terms of Service</a></li>
+        </ul>
+        
+      </div>
+      <div data-l="ru" lang="ru">
+        <p class="eyebrow">Документы</p>
+        <h3>Правила игры и ваши данные</h3>
+        <ul class="docs">
+          <li><a href="privacy-policy.html#ru">Политика конфиденциальности</a></li>
+          <li><a href="terms-of-service.html#ru">Условия использования</a></li>
+        </ul>
+        
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div data-l="en" lang="en">
+    <p>© 2026 Infinity Game Cube. All rights reserved. Google Play is a trademark of Google LLC.</p>
+    <p>This website sets no cookies and runs no analytics. The hosting provider may keep technical access logs.</p>
+  </div>
+  <div data-l="ru" lang="ru">
+    <p>© 2026 Infinity Game Cube. Все права защищены. Google Play — товарный знак Google LLC.</p>
+    <p>Сайт не ставит файлы cookie и не ведёт аналитику. Хостинг может хранить технические журналы обращений.</p>
+  </div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var d = document.documentElement;
+  function set(l) { d.setAttribute('data-lang', l); d.lang = l; }
+  var q = /[?&]lang=(ru|en)/.exec(location.search);
+  set(q ? q[1] : (/^ru/i.test(navigator.language || '') ? 'ru' : 'en'));
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-set-lang]') : null;
+    if (b) { set(b.getAttribute('data-set-lang')); }
+  });
+})();
+</script>
+</body>
+</html>
